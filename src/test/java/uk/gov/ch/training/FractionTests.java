@@ -5,9 +5,10 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class FractionTests {
-    Fraction fractionNumDen = new Fraction(2,4);
+    Fraction fractionNumDen = new Fraction(2, 4);
     Fraction fractionNum = new Fraction(2);
     Fraction fractionNoParam = new Fraction();
 
@@ -82,7 +83,7 @@ public class FractionTests {
             "6, -9, -2/3",
             "-6, -9, 2/3"
     })
-    void testReduceOnFraction(int num, int den, String expectedFraction){
+    void testReduceOnFraction(int num, int den, String expectedFraction) {
         Fraction fraction = new Fraction(num, den);
         Fraction reducedFraction = fraction.reduce();
 
@@ -95,7 +96,7 @@ public class FractionTests {
             "1, 4, 2, 4, 3/4", // same dens
             "-1, 2, -1, 3, -5/6" // negative
     })
-    void testAddingFractions(int num1, int den1, int num2, int den2, String expectedFraction){
+    void testAddingFractions(int num1, int den1, int num2, int den2, String expectedFraction) {
         Fraction fraction1 = new Fraction(num1, den1);
         Fraction fraction2 = new Fraction(num2, den2);
 
@@ -110,7 +111,7 @@ public class FractionTests {
             "-1, 2, 1, 2, -1/1", // negative result
             "1, 2, -1, 2, 1/1" // subtracting negative
     })
-    void testSubtractingFractions(int num1, int den1, int num2, int den2, String expectedFraction){
+    void testSubtractingFractions(int num1, int den1, int num2, int den2, String expectedFraction) {
         Fraction fraction1 = new Fraction(num1, den1);
         Fraction fraction2 = new Fraction(num2, den2);
 
@@ -124,10 +125,32 @@ public class FractionTests {
             "-2, 3, 4, 5, -8/15", // negative result
             "-2, 3, -4, 5, 8/15" // - * - = +
     })
-    void testingMultiplyingFractions(int num1, int den1, int num2, int den2, String expectedFraction ){
+    void testMultiplyingFractions(int num1, int den1, int num2, int den2, String expectedFraction) {
         Fraction fraction1 = new Fraction(num1, den1);
         Fraction fraction2 = new Fraction(num2, den2);
 
         assertEquals(expectedFraction, fraction1.multiply(fraction2).describe());
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "2, 3, 4, 5, 5/6", // normal division
+            "1, 2, 1, 2, 1/1", // same fraction
+            "2, 3, -4, 5, -5/6", // division by negative
+            "-2, -3, -4, -5, 5/6", // both negative fractions
+    })
+    void testDividingFractions(int num1, int den1, int num2, int den2, String expectedFraction) {
+        Fraction fraction1 = new Fraction(num1, den1);
+        Fraction fraction2 = new Fraction(num2, den2);
+
+        assertEquals(expectedFraction, fraction1.divide(fraction2).describe());
+    }
+
+    @Test
+    void testDivisionByZero(){
+        Fraction fraction1 = new Fraction(2, 3);
+        Fraction fraction2 = new Fraction(0, 1);
+
+        assertThrows(IllegalArgumentException.class, () -> fraction1.divide(fraction2));
     }
 }

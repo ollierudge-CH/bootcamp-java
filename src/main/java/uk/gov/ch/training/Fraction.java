@@ -66,6 +66,13 @@ public final class Fraction {
         return new Fraction(newNum, newDen).reduce();
     }
 
+    public Fraction divide(Fraction otherFraction) {
+        int newNum = this.numerator * otherFraction.denominator;
+        int newDen = this.denominator * otherFraction.numerator;
+
+        return new Fraction(newNum, newDen).reduce();
+    }
+
     private int calculateGCD(){
         int a = Math.abs(numerator);
         int b = Math.abs(denominator);
